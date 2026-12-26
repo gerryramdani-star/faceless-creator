@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Faceless AI Studio — Amicro Interactive Lander</title>
+  <meta name="description" content="Bikin konten faceless serapi ini cukup pakai 1 tools: 20+ gaya video, voice over & auto caption langsung beres. Dapatkan potongan 70%." />
+
+  <!-- Google Fonts: Outfit (Primary) & Instrument Serif (Editorial Accent) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN (Pinned Version) -->
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            obsidian: {
+              bg: '#09090B',
+              card: '#111114',
+              stage: '#070709',
+              pill: '#16161B',
+              active: '#23232B',
+              lightBg: '#F6F8FC',
+              lightStage: '#EEF2F8',
+            },
+            cobalt: {
+              DEFAULT: '#2563EB',
+              bright: '#3B82F6',
+              glow: '#60A5FA',
+              hover: '#1D4ED8',
+              deep: '#1E40AF',
+              tint: '#EFF6FF',
+            },
+          },
+          fontFamily: {
+            sans: ['"Outfit"', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+          },
+          transitionTimingFunction: {
+            amicro: 'cubic-bezier(0.16, 1, 0.3, 1)',
+            'amicro-exit': 'cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+          },
+          transitionDuration: {
+            140: '140ms',
+            180: '180ms',
+            220: '220ms',
+            250: '250ms',
+            280: '280ms',
+          },
+          keyframes: {
+            amicroEnter: {
+              '0%': { opacity: '0', transform: 'translateY(8px) scale(0.99)' },
+              '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
+            },
+            amicroPop: {
+              '0%': { transform: 'scale(1)' },
+              '45%': { transform: 'scale(1.015)' },
+              '100%': { transform: 'scale(1)' },
+            },
+            arrowNudge: {
+              '0%, 100%': { transform: 'translateX(0)' },
+              '50%': { transform: 'translateX(4px)' },
+            },
+            toastIn: {
+              '0%': { opacity: '0', transform: 'translate(-50%, 10px) scale(0.96)' },
+              '100%': { opacity: '1', transform: 'translate(-50%, 0) scale(1)' },
+            },
+            wavePulse: {
+              '0%, 100%': { transform: 'scaleY(0.45)' },
+              '50%': { transform: 'scaleY(1)' },
+            },
+          },
+          animation: {
+            'enter-0': 'amicroEnter 0.25s cubic-bezier(0.16, 1, 0.3, 1) 0ms both',
+            'enter-1': 'amicroEnter 0.25s cubic-bezier(0.16, 1, 0.3, 1) 20ms both',
+            'enter-2': 'amicroEnter 0.25s cubic-bezier(0.16, 1, 0.3, 1) 40ms both',
+            'enter-3': 'amicroEnter 0.25s cubic-bezier(0.16, 1, 0.3, 1) 60ms both',
+            'enter-4': 'amicroEnter 0.25s cubic-bezier(0.16, 1, 0.3, 1) 80ms both',
+            'enter-5': 'amicroEnter 0.25s cubic-bezier(0.16, 1, 0.3, 1) 100ms both',
+            'amicro-pop': 'amicroPop 0.26s cubic-bezier(0.16, 1, 0.3, 1) 1',
+            'arrow-nudge': 'arrowNudge 1.5s cubic-bezier(0.16, 1, 0.3, 1) infinite',
+            'toast-in': 'toastIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) both',
+            'wave-1': 'wavePulse 1.1s ease-in-out infinite 0ms',
+            'wave-2': 'wavePulse 1.1s ease-in-out infinite 160ms',
+            'wave-3': 'wavePulse 1.1s ease-in-out infinite 320ms',
+            'wave-4': 'wavePulse 1.1s ease-in-out infinite 480ms',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --ease-amicro: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-exit: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    html, body {
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* Amicro Card Elevation Tokens (Dominant Black + White & Blue Accents) */
+    .amicro-card {
+      background-color: #ffffff;
+      border: 1px solid rgba(203, 213, 225, 0.75);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04), 0 12px 28px -8px rgba(15, 23, 42, 0.06);
+      transition: border-color 180ms var(--ease-amicro), transform 200ms var(--ease-amicro), box-shadow 200ms var(--ease-amicro);
+    }
+    .amicro-card:hover {
+      border-color: rgba(37, 99, 235, 0.35);
+    }
+    .dark .amicro-card {
+      background-color: #111114;
+      border-color: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 6px 28px -6px rgba(0, 0, 0, 0.72), inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+    }
+    .dark .amicro-card:hover {
+      border-color: rgba(59, 130, 246, 0.38);
+    }
+
+    /* Amicro Stage Canvas */
+    .amicro-stage {
+      background-color: #eef2f8;
+      box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .dark .amicro-stage {
+      background-color: #070709;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Subtle Blue/White Ambient Spotlight on Hover */
+    .spotlight-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .spotlight-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 200ms var(--ease-amicro);
+      background: radial-gradient(
+        260px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(37, 99, 235, 0.09),
+        transparent 70%
+      );
+    }
+    .dark .spotlight-card::before {
+      background: radial-gradient(
+        280px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(59, 130, 246, 0.14),
+        transparent 72%
+      );
+    }
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+
+    /* Subtle 3D Tilt Stage */
+    .tilt-stage {
+      transform-style: preserve-3d;
+      transition: transform 200ms var(--ease-amicro);
+      will-change: transform;
+    }
+
+    /* Hide scrollbar for horizontal chips */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Expandable Panel Grid Reveal */
+    .expand-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 240ms var(--ease-amicro), opacity 200ms var(--ease-amicro);
+    }
+    .expand-panel.is-open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .expand-panel > div {
+      overflow: hidden;
+    }
+
+    /* Subtle Tech Grid Pattern for Hero Fallback */
+    .hero-grid-bg {
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.32), transparent 58%),
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 26px 26px, 26px 26px;
+    }
+
+    /* Reduced Motion Support */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .tilt-stage {
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-obsidian-lightBg dark:bg-obsidian-bg text-neutral-950 dark:text-white font-sans min-h-screen flex flex-col items-center justify-start px-4 py-4 sm:py-7 selection:bg-cobalt selection:text-white transition-colors duration-220 ease-amicro">
+
+  <!-- Slim Amicro Lander Container -->
+  <main class="w-full max-w-[460px] mx-auto flex flex-col gap-5 pb-12">
+
+    <!-- 1. STICKY ISLAND PILL NAVIGATION + THEME SWITCHER -->
+    <header class="animate-enter-0 sticky top-3 z-40 flex items-center justify-between gap-2">
+      <!-- Brand Pill -->
+      <a
+        href="#section-hero"
+        class="flex items-center gap-2 rounded-full pl-1.5 pr-3 py-1.5 border bg-white/90 dark:bg-obsidian-pill/90 border-neutral-200/80 dark:border-white/[0.09] backdrop-blur-xl shadow-sm hover:border-cobalt/40 dark:hover:border-cobalt-bright/40 transition-all duration-180 ease-amicro active:scale-95 shrink-0"
+      >
+        <span class="w-6 h-6 rounded-full bg-cobalt flex items-center justify-center shrink-0 shadow-[0_0_12px_rgba(37,99,235,0.55)]" aria-hidden="true">
+          <svg class="w-3 h-3 text-white ml-0.5" viewBox="0 0 16 16" fill="currentColor">
+            <path d="M4 3.2v9.6a.8.8 0 0 0 1.22.68l7.8-4.8a.8.8 0 0 0 0-1.36l-7.8-4.8A.8.8 0 0 0 4 3.2Z"/>
+          </svg>
+        </span>
+        <span class="text-[13px] font-semibold tracking-[-0.015em] text-black dark:text-white leading-none">Faceless AI</span>
+      </a>
+
+      <!-- Amicro Island Filter Pill Bar -->
+      <nav
+        id="topPillNav"
+        aria-label="Navigasi Halaman"
+        class="relative flex items-center p-1 rounded-full border shadow-inner bg-neutral-200/75 dark:bg-obsidian-pill/95 border-neutral-300/40 dark:border-white/[0.07] backdrop-blur-xl"
+      >
+        <span
+          id="navPillIndicator"
+          aria-hidden="true"
+          class="absolute top-1 bottom-1 left-1 rounded-full bg-white dark:bg-obsidian-active shadow-sm transition-all duration-220 ease-amicro pointer-events-none"
+        ></span>
+        <button
+          type="button"
+          data-nav-target="section-hero"
+          class="nav-pill-btn relative z-10 px-2.5 sm:px-3 py-1 rounded-full text-[12px] font-medium transition-colors duration-180 ease-amicro text-black dark:text-white"
+        >
+          Preview
+        </button>
+        <button
+          type="button"
+          data-nav-target="section-fitur"
+          class="nav-pill-btn relative z-10 px-2.5 sm:px-3 py-1 rounded-full text-[12px] font-medium transition-colors duration-180 ease-amicro text-black/65 hover:text-black dark:text-neutral-400 dark:hover:text-white"
+        >
+          Fitur
+        </button>
+        <button
+          type="button"
+          data-nav-target="section-promo"
+          class="nav-pill-btn relative z-10 px-2.5 sm:px-3 py-1 rounded-full text-[12px] font-medium transition-colors duration-180 ease-amicro text-black/65 hover:text-black dark:text-neutral-400 dark:hover:text-white"
+        >
+          Diskon 70%
+        </button>
+      </nav>
+
+      <!-- Dark / Light Mode Toggle -->
+      <button
+        id="themeToggleBtn"
+        type="button"
+        aria-label="Ubah tema gelap atau terang"
+        title="Ubah tema"
+        class="size-8 rounded-full border flex items-center justify-center shrink-0 bg-white/90 dark:bg-obsidian-pill/90 border-neutral-200/80 dark:border-white/[0.09] text-neutral-700 dark:text-neutral-300 hover:border-cobalt/40 dark:hover:border-cobalt-bright/40 hover:text-black dark:hover:text-white backdrop-blur-xl transition-all duration-180 ease-amicro hover:scale-105 active:scale-95"
+      >
+        <!-- Sun Icon (shown in dark mode) -->
+        <svg id="iconSun" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <!-- Moon Icon (shown in light mode) -->
+        <svg id="iconMoon" class="w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- 2. SINGLE IMAGE HERO SHOWCASE CARD (NON-CAROUSEL) -->
+    <section id="section-hero" aria-label="Preview Tools Konten Faceless" class="animate-enter-1 scroll-mt-20">
+      <article class="amicro-card rounded-[28px] p-3 sm:p-3.5">
+
+        <!-- Single Image Stage Container (dengan Subtle 3D Tilt & Rasio Adaptif) -->
+        <div id="tiltContainer" class="tilt-stage amicro-stage relative w-full rounded-[22px] overflow-hidden border border-black/[0.06] dark:border-white/[0.07]">
+
+          <!-- Single Hero Image (Langsung memuat gambar dari GitHub, fallback otomatis jika gagal) -->
+          <img
+            id="heroImage"
+            src="https://raw.githubusercontent.com/gerryramdani-star/dibales-ai/refs/heads/main/asset/Virendery-lander.png"
+            alt="Preview 1 Tools Konten Faceless AI — 20+ Gaya Video, Voice Over & Auto Caption"
+            onerror="handleHeroImageFallback()"
+            class="block w-full h-auto object-cover select-none"
+            draggable="false"
+          />
+
+          <!-- Built-in High-Craft Fallback Stage (Tampil otomatis hanya jika gambar gagal dimuat) -->
+          <div id="heroFallback" class="hero-grid-bg hidden relative w-full aspect-square bg-[#08090D] text-white flex-col justify-between p-5 sm:p-6 select-none">
+            <!-- Top Editorial Statement -->
+            <div class="space-y-2 relative z-10">
+              <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-cobalt-glow">
+                Tanpa Kamera &bull; Tanpa Ribet Editing
+              </p>
+              <h2 class="text-[24px] sm:text-[28px] font-bold tracking-[-0.025em] leading-[1.08] text-white">
+                Bikin Konten Faceless
+                <span class="font-serif italic font-normal text-cobalt-glow text-[29px] sm:text-[34px] leading-none"> serapi ini</span>
+                cukup 1 tools.
+              </h2>
+            </div>
+
+            <!-- Interactive Studio Visual Mockup -->
+            <div class="relative z-10 rounded-2xl bg-[#11131A]/95 border border-white/10 p-3.5 shadow-[0_12px_30px_rgba(0,0,0,0.55)] flex flex-col gap-3">
+              <!-- Mock Top Bar -->
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-white/25"></span>
+                  <span class="w-2 h-2 rounded-full bg-white/25"></span>
+                  <span class="w-2 h-2 rounded-full bg-cobalt-bright"></span>
+                </div>
+                <span class="text-[10px] font-medium text-neutral-400">20+ Gaya Video Siap Pakai</span>
+              </div>
+
+              <!-- Style Chips Grid -->
+              <div class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-1 rounded-full text-[10.5px] font-semibold bg-cobalt text-white">Motion Grafik</span>
+                <span class="px-2.5 py-1 rounded-full text-[10.5px] font-medium bg-white/[0.07] text-white/90 border border-white/10">3D Storytelling</span>
+                <span class="px-2.5 py-1 rounded-full text-[10.5px] font-medium bg-white/[0.07] text-white/90 border border-white/10">Stickman</span>
+                <span class="px-2.5 py-1 rounded-full text-[10.5px] font-medium bg-white/[0.07] text-white/90 border border-white/10">Dakwah</span>
+                <span class="px-2.5 py-1 rounded-full text-[10.5px] font-medium bg-white/[0.07] text-white/90 border border-white/10">Edukasi</span>
+              </div>
+
+              <!-- Auto VO + Caption Bar -->
+              <div class="rounded-xl bg-black/60 border border-white/[0.07] px-3 py-2.5 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-7 h-7 rounded-lg bg-cobalt/20 border border-cobalt-bright/40 flex items-center justify-center shrink-0">
+                    <span class="flex items-end gap-[2px] h-3.5">
+                      <span class="w-[2.5px] h-full rounded-full bg-cobalt-glow animate-wave-1"></span>
+                      <span class="w-[2.5px] h-full rounded-full bg-white animate-wave-2"></span>
+                      <span class="w-[2.5px] h-full rounded-full bg-cobalt-glow animate-wave-3"></span>
+                      <span class="w-[2.5px] h-full rounded-full bg-white animate-wave-4"></span>
+                    </span>
+                  </span>
+                  <div>
+                    <p class="text-[11px] font-semibold text-white leading-tight">Voice Over + Auto Caption</p>
+                    <p class="text-[10px] text-neutral-400 leading-tight mt-0.5">Langsung beres dalam 1 tempat</p>
+                  </div>
+                </div>
+                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-white text-black shrink-0">Siap Render</span>
+              </div>
+            </div>
+
+            <!-- Bottom Strip -->
+            <div class="relative z-10 flex items-center justify-between text-[11px] text-neutral-400 pt-1">
+              <span>Pemula langsung bisa praktik</span>
+              <span class="text-white font-semibold">Jalur Monetisasi &rarr;</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Card Footer: Headline, Subtitle & Quick Copy Link -->
+        <div class="flex items-center justify-between gap-3 pt-3.5 px-1">
+          <div class="min-w-0 flex-1">
+            <h1 class="text-[16px] sm:text-[17px] font-semibold tracking-[-0.015em] text-black dark:text-white leading-snug">
+              Dulu Cuma Jadi Penonton, Sekarang Bisa Mulai Ngonten
+            </h1>
+            <p class="text-[12.5px] font-medium text-neutral-500 dark:text-neutral-400 mt-0.5 leading-relaxed">
+              Bikin konten faceless serapi ini nggak butuh alat mahal atau skill editing dewa.
+            </p>
+          </div>
+
+          <button
+            id="copyShareBtn"
+            type="button"
+            title="Salin link akses"
+            aria-label="Salin link akses"
+            class="size-9 rounded-xl flex items-center justify-center shrink-0 cursor-pointer border border-neutral-200/80 dark:border-white/[0.09] bg-neutral-100/80 dark:bg-white/[0.05] hover:bg-cobalt/10 dark:hover:bg-cobalt/20 hover:border-cobalt/40 text-neutral-600 dark:text-neutral-300 hover:text-cobalt dark:hover:text-cobalt-glow transition-all duration-180 ease-amicro hover:scale-105 active:scale-95"
+          >
+            <svg id="copyIconDefault" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+            </svg>
+            <svg id="copyIconDone" class="w-4 h-4 text-cobalt-glow hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 6 9 17l-5-5"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- 3 Hambatan Pemula Strip -->
+        <div class="mt-3.5 pt-3.5 border-t border-neutral-200/70 dark:border-white/[0.07]">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.08em] text-neutral-500 dark:text-neutral-400 mb-2.5 px-0.5">
+            Banyak yang mundur duluan karena 3 hal ini:
+          </p>
+          <div class="grid grid-cols-1 gap-2">
+            <div class="amicro-stage rounded-xl px-3 py-2.5 border border-black/[0.04] dark:border-white/[0.05] flex items-center gap-2.5">
+              <span class="w-5 h-5 rounded-md bg-black dark:bg-white text-white dark:text-black text-[10.5px] font-bold flex items-center justify-center shrink-0 tabular-nums">1</span>
+              <p class="text-[12.5px] text-neutral-700 dark:text-neutral-200 leading-snug">Nggak pede tampil depan kamera</p>
+            </div>
+            <div class="amicro-stage rounded-xl px-3 py-2.5 border border-black/[0.04] dark:border-white/[0.05] flex items-center gap-2.5">
+              <span class="w-5 h-5 rounded-md bg-black dark:bg-white text-white dark:text-black text-[10.5px] font-bold flex items-center justify-center shrink-0 tabular-nums">2</span>
+              <p class="text-[12.5px] text-neutral-700 dark:text-neutral-200 leading-snug">Pusing lihat timeline editing yang berlapis-lapis</p>
+            </div>
+            <div class="amicro-stage rounded-xl px-3 py-2.5 border border-black/[0.04] dark:border-white/[0.05] flex items-center gap-2.5">
+              <span class="w-5 h-5 rounded-md bg-black dark:bg-white text-white dark:text-black text-[10.5px] font-bold flex items-center justify-center shrink-0 tabular-nums">3</span>
+              <p class="text-[12.5px] text-neutral-700 dark:text-neutral-200 leading-snug">Kaget lihat biaya langganan banyak AI premium tiap bulan</p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 3. KARTU INTERAKTIF PAKET LENGKAP 1 TOOLS -->
+    <section id="section-fitur" aria-label="Paket Lengkap 1 Tools" class="animate-enter-2 scroll-mt-20 flex flex-col gap-3">
+      <div class="flex items-center justify-between px-1">
+        <div>
+          <h2 class="text-[15px] font-semibold tracking-[-0.015em] text-black dark:text-white">Cukup 1 Tools, Langsung Lengkap</h2>
+          <p class="text-[12px] text-neutral-500 dark:text-neutral-400">Ketuk kartu &amp; pilih niche yang paling ingin kamu coba</p>
+        </div>
+        <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-cobalt/12 dark:bg-cobalt/20 text-cobalt dark:text-cobalt-glow">
+          Paket Lengkap
+        </span>
+      </div>
+
+      <!-- Interactive Card 01: 20+ Gaya Video + Niche Selector -->
+      <article class="amicro-card spotlight-card rounded-[22px] p-4 cursor-pointer" data-feature-card="0">
+        <button type="button" class="feature-toggle w-full text-left flex items-start justify-between gap-3 focus:outline-none">
+          <div class="flex items-start gap-3">
+            <span class="mt-0.5 text-[11px] font-bold tabular-nums px-2 py-0.5 rounded-md bg-cobalt/12 text-cobalt dark:bg-cobalt/25 dark:text-cobalt-glow">01</span>
+            <div>
+              <h3 class="text-[14px] font-semibold tracking-[-0.01em] text-black dark:text-white">20+ Gaya Video Siap Pakai</h3>
+              <p class="text-[12.5px] text-neutral-600 dark:text-neutral-400 mt-0.5 leading-relaxed">
+                Motion Grafik, 3D Storytelling, Stickman, Video Dakwah, sampai Edukasi — semua dalam satu tempat.
+              </p>
+            </div>
+          </div>
+          <span class="feature-chevron size-6 rounded-full bg-neutral-100 dark:bg-white/[0.06] flex items-center justify-center shrink-0 text-neutral-500 dark:text-neutral-400 transition-transform duration-200 ease-amicro">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </button>
+
+        <!-- Expandable Interactive Niche Selector -->
+        <div class="expand-panel is-open" data-feature-panel="0">
+          <div class="pt-3.5 mt-3.5 border-t border-neutral-200/70 dark:border-white/[0.07]">
+            <div class="amicro-stage rounded-2xl p-3 border border-black/[0.05] dark:border-white/[0.06] flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10.5px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">Pilih Niche Pertamamu</span>
+                <span id="nicheBadge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-cobalt/15 text-cobalt dark:bg-cobalt/25 dark:text-cobalt-glow">Motion Grafik</span>
+              </div>
+
+              <!-- Interactive Niche Pills -->
+              <div id="nichePillGroup" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                <button type="button" data-niche="motion" class="niche-btn shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-cobalt text-white transition-all duration-180 ease-amicro">
+                  Motion Grafik
+                </button>
+                <button type="button" data-niche="story3d" class="niche-btn shrink-0 px-2.5 py-1 rounded-full text-[11px] font-medium bg-neutral-200/70 dark:bg-white/[0.07] text-neutral-700 dark:text-neutral-300 hover:text-black dark:hover:text-white transition-all duration-180 ease-amicro">
+                  3D Storytelling
+                </button>
+                <button type="button" data-niche="stickman" class="niche-btn shrink-0 px-2.5 py-1 rounded-full text-[11px] font-medium bg-neutral-200/70 dark:bg-white/[0.07] text-neutral-700 dark:text-neutral-300 hover:text-black dark:hover:text-white transition-all duration-180 ease-amicro">
+                  Stickman
+                </button>
+                <button type="button" data-niche="dakwah" class="niche-btn shrink-0 px-2.5 py-1 rounded-full text-[11px] font-medium bg-neutral-200/70 dark:bg-white/[0.07] text-neutral-700 dark:text-neutral-300 hover:text-black dark:hover:text-white transition-all duration-180 ease-amicro">
+                  Video Dakwah
+                </button>
+                <button type="button" data-niche="edukasi" class="niche-btn shrink-0 px-2.5 py-1 rounded-full text-[11px] font-medium bg-neutral-200/70 dark:bg-white/[0.07] text-neutral-700 dark:text-neutral-300 hover:text-black dark:hover:text-white transition-all duration-180 ease-amicro">
+                  Edukasi
+                </button>
+              </div>
+
+              <!-- Dynamic Niche Preview Output -->
+              <div id="nichePreviewBox" class="rounded-xl p-3 bg-white dark:bg-obsidian-card border border-neutral-200/80 dark:border-white/[0.08]">
+                <p id="nicheHeadline" class="text-[12.5px] font-semibold text-black dark:text-white leading-snug">
+                  Visual bersih &amp; dinamis untuk konten bisnis, fakta cepat, atau review produk.
+                </p>
+                <p id="nicheHook" class="text-[11.5px] text-neutral-600 dark:text-neutral-400 mt-1 leading-relaxed">
+                  Cocok untuk: Reels/Shorts tips finansial, AI tools, dan monetisasi affiliate.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Interactive Card 02: Voice Over & Auto Caption -->
+      <article class="amicro-card spotlight-card rounded-[22px] p-4 cursor-pointer" data-feature-card="1">
+        <button type="button" class="feature-toggle w-full text-left flex items-start justify-between gap-3 focus:outline-none">
+          <div class="flex items-start gap-3">
+            <span class="mt-0.5 text-[11px] font-bold tabular-nums px-2 py-0.5 rounded-md bg-cobalt/12 text-cobalt dark:bg-cobalt/25 dark:text-cobalt-glow">02</span>
+            <div>
+              <h3 class="text-[14px] font-semibold tracking-[-0.01em] text-black dark:text-white">Voice Over &amp; Auto Caption Langsung Beres</h3>
+              <p class="text-[12.5px] text-neutral-600 dark:text-neutral-400 mt-0.5 leading-relaxed">
+                Nggak perlu pindah aplikasi atau susun timeline berlapis — audio narasi &amp; subtitle otomatis sinkron.
+              </p>
+            </div>
+          </div>
+          <span class="feature-chevron size-6 rounded-full bg-neutral-100 dark:bg-white/[0.06] flex items-center justify-center shrink-0 text-neutral-500 dark:text-neutral-400 transition-transform duration-200 ease-amicro">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </button>
+
+        <div class="expand-panel" data-feature-panel="1">
+          <div class="pt-3.5 mt-3.5 border-t border-neutral-200/70 dark:border-white/[0.07]">
+            <div class="amicro-stage rounded-2xl p-3 border border-black/[0.05] dark:border-white/[0.06] flex flex-col gap-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-[10.5px] font-semibold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">Simulasi 1-Klik Produksi</span>
+                <span id="voStatusBadge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-neutral-200 dark:bg-white/[0.08] text-neutral-600 dark:text-neutral-300">Siap dicoba</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <button
+                  id="voSimBtn"
+                  type="button"
+                  class="px-3.5 py-1.5 rounded-full text-[12px] font-semibold bg-cobalt text-white hover:bg-cobalt-hover transition-all duration-180 ease-amicro active:scale-95"
+                >
+                  Generate VO + Caption
+                </button>
+                <span class="text-[11.5px] text-neutral-500 dark:text-neutral-400">tanpa edit manual</span>
+              </div>
+              <div id="voSimResult" class="hidden rounded-xl p-3 bg-white dark:bg-obsidian-card border border-cobalt/30 dark:border-cobalt-bright/30 flex flex-col gap-2">
+                <div class="flex items-center justify-between text-[11px]">
+                  <span class="font-semibold text-cobalt dark:text-cobalt-glow">Narasi AI Natural + Auto Subtitle</span>
+                  <span class="text-[10px] font-semibold text-emerald-500">Sinkron 100%</span>
+                </div>
+                <p class="text-[12px] font-medium text-neutral-900 dark:text-white bg-neutral-100 dark:bg-black/50 rounded-lg px-2.5 py-2 leading-snug">
+                  &ldquo;Ternyata bikin konten <span class="text-cobalt dark:text-cobalt-glow font-bold">faceless</span> serapi ini cukup 1 tools aja...&rdquo;
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Interactive Card 03: Tinggal Pakai & Jalur Monetisasi -->
+      <article class="amicro-card spotlight-card rounded-[22px] p-4 cursor-pointer" data-feature-card="2">
+        <button type="button" class="feature-toggle w-full text-left flex items-start justify-between gap-3 focus:outline-none">
+          <div class="flex items-start gap-3">
+            <span class="mt-0.5 text-[11px] font-bold tabular-nums px-2 py-0.5 rounded-md bg-cobalt/12 text-cobalt dark:bg-cobalt/25 dark:text-cobalt-glow">03</span>
+            <div>
+              <h3 class="text-[14px] font-semibold tracking-[-0.01em] text-black dark:text-white">Tinggal Pakai &amp; Mulai Monetisasi</h3>
+              <p class="text-[12.5px] text-neutral-600 dark:text-neutral-400 mt-0.5 leading-relaxed">
+                Ramah pemula tanpa perlu langganan banyak AI mahal tiap bulan. Langsung praktik hari ini.
+              </p>
+            </div>
+          </div>
+          <span class="feature-chevron size-6 rounded-full bg-neutral-100 dark:bg-white/[0.06] flex items-center justify-center shrink-0 text-neutral-500 dark:text-neutral-400 transition-transform duration-200 ease-amicro">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </button>
+
+        <div class="expand-panel" data-feature-panel="2">
+          <div class="pt-3.5 mt-3.5 border-t border-neutral-200/70 dark:border-white/[0.07]">
+            <div class="grid grid-cols-3 gap-2">
+              <div class="amicro-stage rounded-xl p-2.5 text-center border border-black/[0.04] dark:border-white/[0.05]">
+                <p class="text-[15px] font-bold tracking-tight text-black dark:text-white tabular-nums">20+</p>
+                <p class="text-[10.5px] text-neutral-500 dark:text-neutral-400 mt-0.5">Gaya Video</p>
+              </div>
+              <div class="amicro-stage rounded-xl p-2.5 text-center border border-black/[0.04] dark:border-white/[0.05]">
+                <p class="text-[15px] font-bold tracking-tight text-black dark:text-white tabular-nums">1 Tools</p>
+                <p class="text-[10.5px] text-neutral-500 dark:text-neutral-400 mt-0.5">VO + Caption</p>
+              </div>
+              <div class="amicro-stage rounded-xl p-2.5 text-center border border-black/[0.04] dark:border-white/[0.05]">
+                <p class="text-[15px] font-bold tracking-tight text-cobalt dark:text-cobalt-glow tabular-nums">-70%</p>
+                <p class="text-[10.5px] text-neutral-500 dark:text-neutral-400 mt-0.5">Potongan Khusus</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 4. BLOK CTA UTAMA (POTONGAN 70% + AKSES LANGSUNG) -->
+    <section
+      id="section-promo"
+      aria-label="Klaim Akses Potongan 70%"
+      class="animate-enter-3 scroll-mt-20"
+    >
+      <div
+        id="ctaCard"
+        class="amicro-card spotlight-card rounded-[26px] p-5 sm:p-6 transition-all duration-220 ease-amicro ring-1 ring-cobalt/30 dark:ring-cobalt-bright/30"
+      >
+        <div class="flex items-center justify-between gap-2 mb-3.5">
+          <span class="inline-flex items-center gap-1.5 bg-cobalt/12 dark:bg-cobalt/25 text-cobalt dark:text-cobalt-glow text-[11px] font-semibold tracking-tight px-3 py-1 rounded-full">
+            <span class="w-1.5 h-1.5 rounded-full bg-cobalt-bright"></span>
+            Potongan Khusus 70%
+          </span>
+          <span class="text-[11px] font-medium text-neutral-500 dark:text-neutral-400">Masa Launching</span>
+        </div>
+
+        <h2 class="text-[22px] sm:text-[25px] font-semibold tracking-[-0.02em] text-black dark:text-white leading-[1.16]">
+          Siap bangun konten faceless
+          <span class="font-serif italic font-normal text-cobalt dark:text-cobalt-glow text-[27px] sm:text-[31px] leading-none"> tanpa ribet?</span>
+        </h2>
+        <p class="text-[13px] text-neutral-600 dark:text-neutral-400 leading-relaxed mt-2">
+          Akses 20+ gaya video, voice over, dan auto caption dalam 1 tools praktis. <strong class="font-semibold text-black dark:text-white">Potongan 70% berlaku selama masa launching aja</strong> buat kamu yang mau langsung praktik.
+        </p>
+
+        <!-- Dynamic Niche Reminder Strip -->
+        <div class="mt-4 amicro-stage rounded-2xl p-3 border border-dashed border-cobalt/40 dark:border-cobalt-bright/45 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <p class="text-[10.5px] font-medium text-neutral-500 dark:text-neutral-400 leading-tight">
+              Target niche pertamamu:
+            </p>
+            <p id="selectedNicheSummary" class="text-[13px] font-semibold text-black dark:text-white mt-0.5 truncate">
+              Motion Grafik &bull; Siap langsung praktik
+            </p>
+          </div>
+          <span class="shrink-0 text-[10.5px] font-semibold px-2.5 py-1 rounded-full bg-cobalt text-white">
+            -70% OFF
+          </span>
+        </div>
+
+        <!-- Panduan Aktivasi Akses -->
+        <div class="mt-3 amicro-stage rounded-2xl p-3.5 border border-black/[0.06] dark:border-white/[0.08] flex flex-col gap-2.5">
+          <div class="flex items-center gap-2">
+            <span class="w-4 h-4 rounded-full bg-cobalt/15 dark:bg-cobalt/25 text-cobalt dark:text-cobalt-glow flex items-center justify-center shrink-0" aria-hidden="true">
+              <svg class="w-2.5 h-2.5" viewBox="0 0 16 16" fill="none">
+                <path d="M8 5.2V8.2M8 10.8h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.4"/>
+              </svg>
+            </span>
+            <p class="text-[11px] font-semibold uppercase tracking-[0.06em] text-black dark:text-white">
+              Cara Aktivasi Setelah Buka Akses
+            </p>
+          </div>
+          <ol class="flex flex-col gap-2 text-[12px] text-neutral-600 dark:text-neutral-300 leading-snug">
+            <li class="flex items-start gap-2">
+              <span class="mt-0.5 w-4 h-4 rounded-md bg-cobalt/15 dark:bg-cobalt/25 text-cobalt dark:text-cobalt-glow text-[10px] font-bold flex items-center justify-center shrink-0 tabular-nums">1</span>
+              <span>Pastikan setelah membuka akses, <strong class="font-semibold text-black dark:text-white">buat akun terlebih dahulu</strong> (bisa pakai <strong class="font-semibold text-black dark:text-white">Gmail aktif</strong>).</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="mt-0.5 w-4 h-4 rounded-md bg-cobalt/15 dark:bg-cobalt/25 text-cobalt dark:text-cobalt-glow text-[10px] font-bold flex items-center justify-center shrink-0 tabular-nums">2</span>
+              <span>Coba <strong class="font-semibold text-black dark:text-white">refresh</strong> halaman &amp; tunggu <strong class="font-semibold text-black dark:text-white">pop-up Tools</strong>-nya muncul.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="mt-0.5 w-4 h-4 rounded-md bg-cobalt/15 dark:bg-cobalt/25 text-cobalt dark:text-cobalt-glow text-[10px] font-bold flex items-center justify-center shrink-0 tabular-nums">3</span>
+              <span>Silakan klik pop-up tersebut, lalu <strong class="font-semibold text-black dark:text-white">daftar pakai akun yang baru saja kamu aktifkan</strong>.</span>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Primary Action -->
+        <div class="mt-4 flex flex-col gap-2.5">
+          <a
+            id="ctaButton"
+            href="https://example.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group w-full inline-flex items-center justify-between bg-cobalt text-white font-semibold text-[15px] px-5 py-3.5 rounded-2xl shadow-[0_8px_24px_-6px_rgba(37,99,235,0.65)] transition-all duration-180 ease-amicro hover:bg-cobalt-hover hover:-translate-y-[1px] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt-bright focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-obsidian-card"
+          >
+            <span id="ctaLabel" class="tracking-[-0.01em]">Ambil Akses &amp; Potongan 70%</span>
+            <span class="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center shrink-0 transition-transform duration-200 ease-amicro group-hover:translate-x-0.5">
+              <svg id="ctaArrow" class="w-4 h-4 text-white animate-arrow-nudge" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </a>
+
+          <p id="ctaCaption" class="text-center text-[11.5px] text-neutral-500 dark:text-neutral-400 mt-0.5">
+            Simpan halaman ini biar nggak lupa saat mau mulai ngonten nanti.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FOOTER MINIMAL -->
+    <footer class="animate-enter-4 flex items-center justify-between px-1 pt-1 text-[11.5px] text-neutral-500 dark:text-neutral-500">
+      <span>&copy; 2026 Faceless AI Studio</span>
+      <button
+        id="backToTopBtn"
+        type="button"
+        class="font-medium text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white transition-colors duration-180 ease-amicro py-1 px-2 rounded-full hover:bg-neutral-200/60 dark:hover:bg-white/[0.06]"
+      >
+        Kembali ke atas &uarr;
+      </button>
+    </footer>
+  </main>
+
+  <!-- AMICRO MICRO-TOAST -->
+  <div
+    id="amicroToast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 px-3.5 py-2 rounded-full text-[12px] font-medium bg-white text-black dark:bg-white dark:text-black border border-black/10 shadow-xl"
+  >
+    <span class="w-1.5 h-1.5 rounded-full bg-cobalt"></span>
+    <span id="amicroToastText">Tersalin!</span>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * KONFIGURASI LANDER — UBAH 1 GAMBAR UTAMA & URL CTA DI SINI
+     * ============================================================================
+     * 1. Isi `heroImageUrl` dengan URL gambar Anda (PNG/JPG/WebP rasio 1:1).
+     *    Jika dibiarkan kosong (''), tampilan studio fallback hitam-putih-biru akan aktif.
+     * 2. Ganti `ctaUrl` dengan link akses potongan 70% Anda.
+     */
+    const LANDER_CONFIG = {
+      heroImageUrl: 'https://raw.githubusercontent.com/gerryramdani-star/dibales-ai/refs/heads/main/asset/Virendery-lander.png',
+      ctaUrl: 'https://repliz.com/referral/Y9hDWI',
+      ctaLabel: 'Ambil Akses & Potongan 70%',
+      ctaCaption: 'Simpan halaman ini biar nggak lupa saat mau mulai ngonten nanti.',
+    };
+
+    /**
+     * Fallback handler jika gambar hero gagal dimuat
+     */
+    function handleHeroImageFallback() {
+      try {
+        const img = document.getElementById('heroImage');
+        const fallback = document.getElementById('heroFallback');
+        if (img) {
+          img.classList.add('hidden');
+          img.classList.remove('block');
+        }
+        if (fallback) {
+          fallback.classList.remove('hidden');
+          fallback.classList.add('flex');
+        }
+      } catch (err) {
+        console.error('Hero fallback error:', err);
+      }
+    }
+
+    /**
+     * Haptic feedback ringan untuk perangkat mobile yang mendukung
+     */
+    function triggerHaptic(pattern = 10) {
+      try {
+        if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+          navigator.vibrate(pattern);
+        }
+      } catch (_) {}
+    }
+
+    /**
+     * Salin teks ke clipboard secara aman (kompatibel di dalam iFrame)
+     */
+    function copyTextSafe(text) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        return true;
+      } catch (err) {
+        console.error('Copy error:', err);
+        return false;
+      }
+    }
+
+    (function initFacelessLander() {
+      const rootHtml = document.documentElement;
+
+      // 1. Terapkan konfigurasi gambar tunggal & link CTA
+      const heroImage = document.getElementById('heroImage');
+      const heroFallback = document.getElementById('heroFallback');
+      const ctaButton = document.getElementById('ctaButton');
+      const ctaLabel = document.getElementById('ctaLabel');
+      const ctaCaption = document.getElementById('ctaCaption');
+
+      if (LANDER_CONFIG.heroImageUrl && heroImage) {
+        if (heroImage.getAttribute('src') !== LANDER_CONFIG.heroImageUrl) {
+          const probe = new Image();
+          probe.onload = () => {
+            heroImage.src = LANDER_CONFIG.heroImageUrl;
+            heroImage.classList.remove('hidden');
+            heroImage.classList.add('block');
+            if (heroFallback) {
+              heroFallback.classList.add('hidden');
+              heroFallback.classList.remove('flex');
+            }
+          };
+          probe.onerror = () => handleHeroImageFallback();
+          probe.src = LANDER_CONFIG.heroImageUrl;
+        }
+      } else {
+        handleHeroImageFallback();
+      }
+
+      if (ctaButton && LANDER_CONFIG.ctaUrl) ctaButton.setAttribute('href', LANDER_CONFIG.ctaUrl);
+      if (ctaLabel && LANDER_CONFIG.ctaLabel) ctaLabel.textContent = LANDER_CONFIG.ctaLabel;
+      if (ctaCaption && LANDER_CONFIG.ctaCaption) ctaCaption.textContent = LANDER_CONFIG.ctaCaption;
+
+      // 2. Micro-toast helper
+      const toastEl = document.getElementById('amicroToast');
+      const toastText = document.getElementById('amicroToastText');
+      let toastTimer = null;
+      function showToast(msg) {
+        if (!toastEl || !toastText) return;
+        toastText.textContent = msg;
+        toastEl.classList.remove('hidden');
+        toastEl.classList.add('flex', 'animate-toast-in');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.add('hidden');
+          toastEl.classList.remove('flex', 'animate-toast-in');
+        }, 2100);
+      }
+
+      // 3. Dark / Light Mode Toggle (Default: Dark / Dominan Hitam)
+      const themeToggleBtn = document.getElementById('themeToggleBtn');
+      const iconSun = document.getElementById('iconSun');
+      const iconMoon = document.getElementById('iconMoon');
+
+      function syncThemeIcons() {
+        const isDark = rootHtml.classList.contains('dark');
+        if (iconSun) iconSun.classList.toggle('hidden', !isDark);
+        if (iconMoon) iconMoon.classList.toggle('hidden', isDark);
+      }
+
+      try {
+        const savedTheme = localStorage.getItem('amicro_faceless_ai_theme');
+        if (savedTheme === 'light') rootHtml.classList.remove('dark');
+      } catch (_) {}
+      syncThemeIcons();
+
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', () => {
+          rootHtml.classList.toggle('dark');
+          const isDark = rootHtml.classList.contains('dark');
+          syncThemeIcons();
+          triggerHaptic(8);
+          try {
+            localStorage.setItem('amicro_faceless_ai_theme', isDark ? 'dark' : 'light');
+          } catch (_) {}
+          showToast(isDark ? 'Mode Gelap aktif' : 'Mode Terang aktif');
+        });
+      }
+
+      // 4. Sticky Island Pill Navigation dengan Sliding Indicator
+      const navBtns = Array.from(document.querySelectorAll('.nav-pill-btn'));
+      const navIndicator = document.getElementById('navPillIndicator');
+      let activeNavBtn = navBtns[0];
+
+      function positionNavIndicator(btn) {
+        if (!btn || !navIndicator) return;
+        navIndicator.style.width = `${btn.offsetWidth}px`;
+        navIndicator.style.transform = `translate3d(${btn.offsetLeft - 4}px, 0, 0)`;
+      }
+
+      function setActiveNav(btn) {
+        activeNavBtn = btn;
+        navBtns.forEach((b) => {
+          const isActive = b === btn;
+          b.classList.toggle('text-black', isActive);
+          b.classList.toggle('dark:text-white', isActive);
+          b.classList.toggle('text-black/65', !isActive);
+          b.classList.toggle('dark:text-neutral-400', !isActive);
+        });
+        positionNavIndicator(btn);
+      }
+
+      navBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setActiveNav(btn);
+          triggerHaptic(8);
+          const targetId = btn.getAttribute('data-nav-target');
+          const section = document.getElementById(targetId);
+          if (section) section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      const sectionIds = ['section-hero', 'section-fitur', 'section-promo'];
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const match = navBtns.find((b) => b.getAttribute('data-nav-target') === entry.target.id);
+                if (match) setActiveNav(match);
+              }
+            });
+          },
+          { rootMargin: '-25% 0px -55% 0px', threshold: 0.1 }
+        );
+        sectionIds.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) observer.observe(el);
+        });
+      }
+
+      requestAnimationFrame(() => positionNavIndicator(activeNavBtn));
+      window.addEventListener('resize', () => positionNavIndicator(activeNavBtn));
+
+      // 5. Subtle 3D Tilt pada Single Image Stage (Desktop Mouse)
+      const tiltContainer = document.getElementById('tiltContainer');
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (tiltContainer && !prefersReduced) {
+        tiltContainer.addEventListener('pointermove', (e) => {
+          if (e.pointerType !== 'mouse') return;
+          const rect = tiltContainer.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width - 0.5;
+          const y = (e.clientY - rect.top) / rect.height - 0.5;
+          tiltContainer.style.transform = `perspective(900px) rotateX(${(-y * 3.5).toFixed(2)}deg) rotateY(${(x * 3.5).toFixed(2)}deg)`;
+        });
+        tiltContainer.addEventListener('pointerleave', () => {
+          tiltContainer.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)';
+        });
+      }
+
+      // 6. Tombol Salin Link Akses
+      const copyShareBtn = document.getElementById('copyShareBtn');
+      const copyIconDefault = document.getElementById('copyIconDefault');
+      const copyIconDone = document.getElementById('copyIconDone');
+      let copyResetTimer = null;
+
+      if (copyShareBtn) {
+        copyShareBtn.addEventListener('click', () => {
+          const copied = copyTextSafe(LANDER_CONFIG.ctaUrl);
+          if (copied) {
+            triggerHaptic([10, 25, 10]);
+            if (copyIconDefault) copyIconDefault.classList.add('hidden');
+            if (copyIconDone) copyIconDone.classList.remove('hidden');
+            showToast('Link akses potongan 70% disalin!');
+            clearTimeout(copyResetTimer);
+            copyResetTimer = setTimeout(() => {
+              if (copyIconDone) copyIconDone.classList.add('hidden');
+              if (copyIconDefault) copyIconDefault.classList.remove('hidden');
+            }, 1600);
+          }
+        });
+      }
+
+      // 7. Spotlight Tracking pada Feature & CTA Cards
+      document.querySelectorAll('.spotlight-card').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+        });
+      });
+
+      // 8. Accordion Expand/Collapse pada Feature Cards
+      const featureCards = Array.from(document.querySelectorAll('[data-feature-card]'));
+      function syncChevrons() {
+        featureCards.forEach((card) => {
+          const panel = card.querySelector('.expand-panel');
+          const chevron = card.querySelector('.feature-chevron');
+          if (panel && chevron) {
+            chevron.style.transform = panel.classList.contains('is-open') ? 'rotate(180deg)' : 'rotate(0deg)';
+          }
+        });
+      }
+      syncChevrons();
+
+      featureCards.forEach((card) => {
+        const toggleBtn = card.querySelector('.feature-toggle');
+        if (!toggleBtn) return;
+        toggleBtn.addEventListener('click', () => {
+          const panel = card.querySelector('.expand-panel');
+          const willOpen = !panel.classList.contains('is-open');
+          featureCards.forEach((c) => {
+            const p = c.querySelector('.expand-panel');
+            if (p) p.classList.remove('is-open');
+          });
+          if (willOpen) panel.classList.add('is-open');
+          syncChevrons();
+          triggerHaptic(8);
+        });
+      });
+
+      // 9. Card 01 Interactive Niche Picker (20+ Gaya Video)
+      const nicheBtns = Array.from(document.querySelectorAll('.niche-btn'));
+      const nicheBadge = document.getElementById('nicheBadge');
+      const nicheHeadline = document.getElementById('nicheHeadline');
+      const nicheHook = document.getElementById('nicheHook');
+      const nichePreviewBox = document.getElementById('nichePreviewBox');
+      const selectedNicheSummary = document.getElementById('selectedNicheSummary');
+
+      const nicheData = {
+        motion: {
+          label: 'Motion Grafik',
+          headline: 'Visual bersih & dinamis untuk konten bisnis, fakta cepat, atau review produk.',
+          hook: 'Cocok untuk: Reels/Shorts tips finansial, AI tools, dan monetisasi affiliate.',
+        },
+        story3d: {
+          label: '3D Storytelling',
+          headline: 'Gaya visual sinematik ala animasi 3D yang bikin penonton betah sampai akhir.',
+          hook: 'Cocok untuk: Cerita sejarah, kisah inspiratif, misteri, dan channel YouTube Shorts.',
+        },
+        stickman: {
+          label: 'Stickman',
+          headline: 'Gaya simpel yang ringan, relatable, dan super gampang viral di FYP.',
+          hook: 'Cocok untuk: Self-improvement, psikologi sehari-hari, dan komedi edukatif.',
+        },
+        dakwah: {
+          label: 'Video Dakwah',
+          headline: 'Tampilan tenang, rapi, dan menyentuh dengan narasi voice over yang jelas.',
+          hook: 'Cocok untuk: Kutipan harian, kisah teladan, dan pengingat kebaikan tanpa tampil wajah.',
+        },
+        edukasi: {
+          label: 'Edukasi',
+          headline: 'Format penjelasan terstruktur dengan auto-caption tegas agar mudah dipahami.',
+          hook: 'Cocok untuk: Fakta sains, tutorial singkat, tips karier, dan jualan produk digital.',
+        },
+      };
+
+      nicheBtns.forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          triggerHaptic(8);
+          const key = btn.getAttribute('data-niche');
+          const info = nicheData[key];
+          if (!info) return;
+
+          nicheBtns.forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? 'niche-btn shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-cobalt text-white transition-all duration-180 ease-amicro'
+              : 'niche-btn shrink-0 px-2.5 py-1 rounded-full text-[11px] font-medium bg-neutral-200/70 dark:bg-white/[0.07] text-neutral-700 dark:text-neutral-300 hover:text-black dark:hover:text-white transition-all duration-180 ease-amicro';
+          });
+
+          if (nicheBadge) nicheBadge.textContent = info.label;
+          if (nicheHeadline) nicheHeadline.textContent = info.headline;
+          if (nicheHook) nicheHook.textContent = info.hook;
+          if (selectedNicheSummary) {
+            selectedNicheSummary.textContent = `${info.label} • Siap langsung praktik`;
+          }
+
+          if (nichePreviewBox) {
+            nichePreviewBox.classList.remove('animate-amicro-pop');
+            void nichePreviewBox.offsetWidth;
+            nichePreviewBox.classList.add('animate-amicro-pop');
+          }
+        });
+      });
+
+      // 10. Card 02 Simulasi Voice Over & Auto Caption
+      const voSimBtn = document.getElementById('voSimBtn');
+      const voSimResult = document.getElementById('voSimResult');
+      const voStatusBadge = document.getElementById('voStatusBadge');
+
+      if (voSimBtn && voSimResult && voStatusBadge) {
+        voSimBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          triggerHaptic([10, 20, 10]);
+          voSimResult.classList.remove('hidden');
+          voSimResult.classList.remove('animate-amicro-pop');
+          void voSimResult.offsetWidth;
+          voSimResult.classList.add('animate-amicro-pop');
+          voStatusBadge.textContent = 'Selesai < 1 Menit';
+          voStatusBadge.className = 'text-[10px] font-semibold px-2 py-0.5 rounded-full bg-cobalt/15 dark:bg-cobalt/25 text-cobalt dark:text-cobalt-glow';
+          showToast('Voice Over & Auto Caption siap render!');
+        });
+      }
+
+      // 11. Tombol Kembali ke Atas
+      const backToTopBtn = document.getElementById('backToTopBtn');
+      if (backToTopBtn) {
+        backToTopBtn.addEventListener('click', () => {
+          triggerHaptic(8);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
